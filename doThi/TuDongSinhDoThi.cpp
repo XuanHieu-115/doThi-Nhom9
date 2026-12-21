@@ -41,7 +41,7 @@ int main() {
     // 8 mức kích thước đỉnh (N) theo đúng tiêu chí đề bài
     vector<int> sizes = { 10, 50, 100, 150, 200, 300, 400, 500 };
 
-    cout << "Dang sinh 40 file test..." << endl;
+    cout << "Dang sinh 80 file test..." << endl;
 
     for (int n : sizes) {
         for (int test_id = 1; test_id <= 5; ++test_id) {

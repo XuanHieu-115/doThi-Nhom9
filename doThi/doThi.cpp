@@ -213,7 +213,9 @@ int main() {
     cout << "\n========================================================\n";
     cout << "4. N LAN DIJKSTRA (MOI CAP DINH):\n";
     vector<vector<long long>> allDijk = allPairsDijkstra(n, adj);
-    cout << "Dinh\t1\t2\t3\t4\n";
+    cout << "Dinh\t";
+    for (int i = 1; i <= n; ++i) cout << i << "\t";
+    cout << "\n";
     for (int i = 1; i <= n; ++i) {
         cout << i << "\t";
         for (int j = 1; j <= n; ++j) {
@@ -226,7 +228,9 @@ int main() {
     cout << "\n========================================================\n";
     cout << "5. FLOYD-WARSHALL O(n^3) (MOI CAP DINH):\n";
     floydWarshall(n, distFloyd);
-    cout << "Dinh\t1\t2\t3\t4\n";
+    cout << "Dinh\t";
+    for (int i = 1; i <= n; ++i) cout << i << "\t";
+    cout << "\n";
     for (int i = 1; i <= n; ++i) {
         cout << i << "\t";
         for (int j = 1; j <= n; ++j) {
