@@ -16,8 +16,7 @@ Dự án cài đặt, kiểm chứng tay và đánh giá thực nghiệm 5 thu�
 **Lưu ý phạm vi cài đặt:**
 - Đỉnh nguồn của bài toán một nguồn cố định là đỉnh `1`.
 - Chỉ tính khoảng cách ngắn nhất (`INF = 10^18`, kiểu `long long`), chưa cài truy vết đường đi.
-- Trọng số đều dương (`1` đến `100`), nên bản cài đặt Bellman-Ford hiện tại chạy đủ $V - 1$ lượt (không dừng sớm) và chưa kiểm tra chu 
-trình âm.
+- Trọng số đều dương (`1` đến `100`), nên bản cài đặt Bellman-Ford hiện tại chạy đủ $V - 1$ lượt (không dừng sớm) và chưa kiểm tra chu trình âm.
 - Bộ sinh dữ liệu không loại cạnh bội; ma trận khởi tạo của Floyd-Warshall giữ cạnh có trọng số nhỏ nhất.
 
 ## 2. Cấu trúc thư mục dự án
@@ -35,21 +34,18 @@ trình âm.
 
 ## 3. Môi trường thực nghiệm & yêu cầu
 
-- **Hệ điều hành:** Windows 11 Home Single Language (khuyến nghị Windows 10/11; nếu chạy trên Linux/macOS cần tạo sẵn thư mục `tests/` 
-trước khi chạy `TuDongSinhDoThi.cpp`).
+- **Hệ điều hành:** Windows 11 Home Single Language (khuyến nghị Windows 10/11; nếu chạy trên Linux/macOS cần tạo sẵn thư mục `tests/` trước khi chạy `TuDongSinhDoThi.cpp`).
 
 - **Phần cứng đo thực nghiệm:** CPU Intel(R) Core(TM) 5 210H (2,20 GHz), RAM 16,0 GB.
 
-- **Trình biên dịch:** Microsoft (R) C/C++ Optimizing Compiler Version `19.44.35225` (Visual Studio 2022 Community `v17.14.29`) 
-hoặc `g++` hỗ trợ **C++17**.
+- **Trình biên dịch:** Microsoft (R) C/C++ Optimizing Compiler Version `19.44.35225` (Visual Studio 2022 Community `v17.14.29`) hoặc `g++` hỗ trợ **C++17**.
 
 - **Đo thời gian:** `std::chrono::high_resolution_clock`, quy đổi sang mili-giây (`ms`).
 
 ## 4. Hướng dẫn biên dịch và chạy
 
 ### Cách 1: Chạy trên Visual Studio 2022 (Khuyến nghị)
-Mở `doThi.sln` và chọn cấu hình **`Debug | x64`**. Do mỗi tệp chương trình có hàm `main()` riêng, chỉ bật đúng **1 tệp `.cpp`** 
-tại một thời điểm (**Chuột phải vào file** → **Properties** → **General** → **Excluded From Build**):
+Mở `doThi.sln` và chọn cấu hình **`Debug | x64`**. Do mỗi tệp chương trình có hàm `main()` riêng, chỉ bật đúng **1 tệp `.cpp`** tại một thời điểm (**Chuột phải vào file** → **Properties** → **General** → **Excluded From Build**):
 
 - **Sinh lại bộ dữ liệu test(`TuDongSinhDoThi.cpp`):** đặt `TuDongSinhDoThi.cpp` = **No**, các file`.cpp` còn lại = **Yes** → `Ctrl + F5`.
 
@@ -79,25 +75,20 @@ g++ -std=c++17 doThi.cpp -o doThi && ./doThi
 
 - `M` dòng tiếp theo: `u v w` (cạnh có hướng $u \to v$, trọng số $w \in [1, 100]$, $u \neq v$).
 
-- Đồ thị mẫu `test.txt`: `N = 5`, `M = 6` với các cạnh `1→2 (3)`, `1→3 (7)`, `2→4 (5)`, `3→4 (2)`, `3→5 (4)`, `4→5 (9)`. 
-Kết quả từ đỉnh `1`: `dist = [0, 3, 7, 8, 11]`.
+- Đồ thị mẫu `test.txt`: `N = 5`, `M = 6` với các cạnh `1→2 (3)`, `1→3 (7)`, `2→4 (5)`, `3→4 (2)`, `3→5 (4)`, `4→5 (9)`. Kết quả từ đỉnh `1`: `dist = [0, 3, 7, 8, 11]`.
 
-- Tập `tests/`: sinh bằng `mt19937` với seed cố định `123456789` gồm 8 cỡ $N \in \{10, 50, 100, 150, 200, 300, 400, 500\}$, 
-mỗi cỡ 5 bộ cho mỗi loại (**tổng 80 file**):
+- Tập `tests/`: sinh bằng `mt19937` với seed cố định `123456789` gồm 8 cỡ $N \in \{10, 50, 100, 150, 200, 300, 400, 500\}$, mỗi cỡ 5 bộ cho mỗi loại (**tổng 80 file**):
 
   - **Đồ thị thưa (40 file):** $M = 3N$ (30 → 1.500 cạnh).
 
   - **Đồ thị dày (40 file):** $M = N(N - 1)/4$ (22 → 62.375 cạnh).
 
 ### Đầu ra đo hiệu năng (`results.csv`)
-- Gồm 80 dòng dữ liệu và 9 cột: 
-`Type`, `N`, `M`, `Sample`, `Dijkstra_Array_ms`, `Dijkstra_Heap_ms`, `Bellman_Ford_ms`, `Floyd_Warshall_ms`, `N_Dijkstra_ms`.
+- Gồm 80 dòng dữ liệu và 9 cột: `Type`, `N`, `M`, `Sample`, `Dijkstra_Array_ms`, `Dijkstra_Heap_ms`, `Bellman_Ford_ms`, `Floyd_Warshall_ms`, `N_Dijkstra_ms`.
 
 ## 6. Tóm tắt kết quả thực nghiệm (tại $N = 500$)
 
-Số liệu là trung bình của 5 bộ dữ liệu (mỗi bộ đo 1 lần, đơn vị `ms`); 
-
-độ dốc $\alpha$ ước lượng bằng hồi quy tuyến tính $\ln T$ theo $\ln N$ với $N \ge 100$:
+Số liệu là trung bình của 5 bộ dữ liệu (mỗi bộ đo 1 lần, đơn vị `ms`); độ dốc $\alpha$ ước lượng bằng hồi quy tuyến tính $\ln T$ theo $\ln N$ với $N \ge 100$:
 
 | Bài toán | Thuật toán | Thưa — TB (ms) | Dày — TB (ms) | Độ dốc (thưa / dày) |
 | --- | --- | --- | --- | --- |
@@ -107,11 +98,9 @@ Số liệu là trung bình của 5 bộ dữ liệu (mỗi bộ đo 1 lần, đ
 | Mọi cặp | Floyd-Warshall | 5.681,66 | 15.215,02 | 2,93 / 3,13 |
 | Mọi cặp | $N$ lần Dijkstra Min-Heap | **793,27** | **4.126,56** | 1,81 / 2,48 |
 
-- **Một nguồn:** Dijkstra Min-Heap nhanh nhất từ $N \ge 100$; tại $N = 500$ nhanh hơn Dijkstra mảng 113 lần (thưa) 
-và 27 lần (dày), nhanh hơn Bellman-Ford 17 lần (thưa) và 87 lần (dày).
+- **Một nguồn:** Dijkstra Min-Heap nhanh nhất từ $N \ge 100$; tại $N = 500$ nhanh hơn Dijkstra mảng 113 lần (thưa) và 27 lần (dày), nhanh hơn Bellman-Ford 17 lần (thưa) và 87 lần (dày).
 
-- **Mọi cặp:** Floyd-Warshall nhanh hơn ở $N \le 50$; từ $N = 100$, 
-$N$ lần Dijkstra Heap vượt lên và nhanh hơn 7,2 lần (thưa) và 3,7 lần (dày) tại $N = 500$.
+- **Mọi cặp:** Floyd-Warshall nhanh hơn ở $N \le 50$; từ $N = 100$, $N$ lần Dijkstra Heap vượt lên và nhanh hơn 7,2 lần (thưa) và 3,7 lần (dày) tại $N = 500$.
 
 ## 7. Thông tin nhóm thực hiện
 
